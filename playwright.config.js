@@ -18,7 +18,7 @@ dotenv.config();
  */
 const testDir = defineBddConfig({
   features: "./features/**/*.feature",
-  steps: ["./steps/**/*.js", "./fixtures/**/*.js"],
+  steps: ["./steps/**/*.js", "./fixtures/**/*.js", "./hooks/**/*.js"],
 });
 export default defineConfig({
   testDir,
@@ -41,87 +41,88 @@ export default defineConfig({
     baseURL: process.env.BASE_URL,
     screenshot: "only-on-failure",
     trace: "on-first-retry",
-    storageState: "storageState/admin.json",
   },
 
   /* Configure projects for major browsers */
   projects: [
-   
-  // Login tests - Chromium only, without authentication
+    // Login setup - successful login only
+    // {
+    //   name: "setup-chromium",
+    //   testMatch: /.*Login\.feature\.spec\.js/,
+    //   grep: /Successful login with valid credentials/,
+
+    //   use: {
+    //     ...devices["Desktop Chrome"],
+    //     storageState: { cookies: [], origins: [] },
+    //   },
+    // },
+
+    // // Authenticated tests - Chromium
+    // {
+    //   name: "chromium-auth",
+    //   dependencies: ["setup-chromium"],
+    //   testIgnore: /.*Login\.feature\.spec\.js/,
+    //   use: {
+    //     ...devices["Desktop Chrome"],
+    //     storageState: "storageState/admin.json",
+    //   },
+
+      // Authenticated tests - Firefox
+      // {
+      //   name: "firefox-auth",
+      //   testIgnore: /.*Login\.feature\.spec\.js/,
+      //   use: {
+      //     ...devices["Desktop Firefox"],
+      //     storageState: "storageState/admin.json",
+      //   },
+      // },
+
+      // // Authenticated tests - WebKit
+      // {
+      //   name: "webkit-auth",
+      //   testIgnore: /.*Login\.feature\.spec\.js/,
+      //   use: {
+      //     ...devices["Desktop Safari"],
+      //     storageState: "storageState/admin.json",
+      //   },
+   // },
+ // ],
   {
-    name: "chromium-login",
-    testMatch: /.*Login\.feature\.spec\.js/,
-    use: {
-      ...devices["Desktop Chrome"],
-      storageState: { cookies: [], origins: [] },
-    },
-  },
-
-  // Authenticated tests - Chromium
-  {
-    name: "chromium-auth",
-    testIgnore: /.*Login\.feature\.spec\.js/,
-    use: {
-      ...devices["Desktop Chrome"],
-      storageState: "storageState/admin.json",
-    },
-  
-
-  // Authenticated tests - Firefox
-  // {
-  //   name: "firefox-auth",
-  //   testIgnore: /.*Login\.feature\.spec\.js/,
-  //   use: {
-  //     ...devices["Desktop Firefox"],
-  //     storageState: "storageState/admin.json",
-  //   },
-  // },
-
-  // // Authenticated tests - WebKit
-  // {
-  //   name: "webkit-auth",
-  //   testIgnore: /.*Login\.feature\.spec\.js/,
-  //   use: {
-  //     ...devices["Desktop Safari"],
-  //     storageState: "storageState/admin.json",
-  //   },
+    name: "chromium",
+    use: { ...devices["Desktop Chrome"] },
   },
 ],
-    // {
-    //   name: "chromium",
-    //   use: { ...devices["Desktop Chrome"] },
-    // },
 
-    // {
-    //   name: 'firefox',
-    //   use: { ...devices['Desktop Firefox'] },
-    // },
+  // {
+  //   name: 'firefox',
+  //   use: { ...devices['Desktop Firefox'] },
+  // },
 
-    // {
-    //   name: 'webkit',
-    //   use: { ...devices['Desktop Safari'] },
-    // },
+  // {
+  //   name: 'webkit',
+  //   use: { ...devices['Desktop Safari'] },
+  // },
 
-    /* Test against mobile viewports. */
-    // {
-    //   name: 'Mobile Chrome',
-    //   use: { ...devices['Pixel 5'] },
-    // },
-    // {
-    //   name: 'Mobile Safari',
-    //   use: { ...devices['iPhone 12'] },
-    // },
+  /* Test against mobile viewports. */
+  // {
+  //   name: 'Mobile Chrome',
+  //   use: { ...devices['Pixel 5'] },
+  // },
+  // {
+  //   name: 'Mobile Safari',
+  //   use: { ...devices['iPhone 12'] },
+  // },
 
-    /* Test against branded browsers. */
-    // {
-    //   name: 'Microsoft Edge',
-    //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
-    // },
-    // {
-    //   name: 'Google Chrome',
-    //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    // },
-  
+  /* Test against branded browsers. */
+  // {
+  //   name: 'Microsoft Edge',
+  //   use: { ...devices['Desktop Edge'], channel: 'msedge' },
+  // },
+  // {
+  //   name: 'Google Chrome',
+  //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
+  // },
+
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',

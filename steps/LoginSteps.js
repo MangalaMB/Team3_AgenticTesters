@@ -23,8 +23,4 @@ Then("Admin should land on home page", async ({ page }) => {
   await expect(page).toHaveURL(
     "https://lms-frontend-hackathon-6dcccb9dd0fa.herokuapp.com/",
   );
-     // Save Admin authentication state
-    await page.context().storageState({
-        path: "storageState/admin.json"
-    });
 });
