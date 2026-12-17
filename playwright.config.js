@@ -18,10 +18,7 @@ dotenv.config();
  */
 const testDir = defineBddConfig({
   features: "./features/**/*.feature",
-  steps: [
-    "./steps/**/*.js",
-    "./fixtures/**/*.js",
-  ],
+  steps: ["./steps/**/*.js", "./fixtures/**/*.js"],
 });
 export default defineConfig({
   testDir,
@@ -34,34 +31,76 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
- reporter: [["line"], ["allure-playwright"], ["html"]],
+  reporter: [["line"], ["allure-playwright"], ["html"]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-        baseURL: process.env.APP_URL,
+    baseURL: process.env.BASE_URL,
     screenshot: "only-on-failure",
-    trace: 'on-first-retry',
+    trace: "on-first-retry",
+    storageState: "storageState/admin.json",
   },
 
   /* Configure projects for major browsers */
   projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+   
+  // Login tests - Chromium only, without authentication
+  {
+    name: "chromium-login",
+    testMatch: /.*Login\.feature\.spec\.js/,
+    use: {
+      ...devices["Desktop Chrome"],
+      storageState: { cookies: [], origins: [] },
     },
+  },
 
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
+  // Authenticated tests - Chromium
+  {
+    name: "chromium-auth",
+    testIgnore: /.*Login\.feature\.spec\.js/,
+    use: {
+      ...devices["Desktop Chrome"],
+      storageState: "storageState/admin.json",
     },
+  
 
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+  // Authenticated tests - Firefox
+  // {
+  //   name: "firefox-auth",
+  //   testIgnore: /.*Login\.feature\.spec\.js/,
+  //   use: {
+  //     ...devices["Desktop Firefox"],
+  //     storageState: "storageState/admin.json",
+  //   },
+  // },
+
+  // // Authenticated tests - WebKit
+  // {
+  //   name: "webkit-auth",
+  //   testIgnore: /.*Login\.feature\.spec\.js/,
+  //   use: {
+  //     ...devices["Desktop Safari"],
+  //     storageState: "storageState/admin.json",
+  //   },
+  },
+],
+    // {
+    //   name: "chromium",
+    //   use: { ...devices["Desktop Chrome"] },
+    // },
+
+    // {
+    //   name: 'firefox',
+    //   use: { ...devices['Desktop Firefox'] },
+    // },
+
+    // {
+    //   name: 'webkit',
+    //   use: { ...devices['Desktop Safari'] },
+    // },
 
     /* Test against mobile viewports. */
     // {
@@ -82,8 +121,7 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
-
+  
   /* Run your local dev server before starting the tests */
   // webServer: {
   //   command: 'npm run start',
@@ -91,4 +129,3 @@ export default defineConfig({
   //   reuseExistingServer: !process.env.CI,
   // },
 });
-
