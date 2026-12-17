@@ -1,11 +1,10 @@
-
-import { test as base } from 'playwright-bdd';
-import { LoginPage } from '../pages/LoginPage.js';
-import { ExcelReader } from '../utils/ExcelReader.js';
-import { logger } from '../utils/logger.js';
+import { test as base } from "playwright-bdd";
+import { LoginPage } from "../pages/LoginPage.js";
+import { ExcelReader } from "../utils/ExcelReader.js";
+import { logger } from "../utils/logger.js";
+import { ProgramPage } from "../pages/ProgramPage.js";
 
 export const test = base.extend({
-
   loginPage: async ({ page }, use) => {
     const loginPage = new LoginPage(page);
     await use(loginPage);
@@ -18,6 +17,9 @@ export const test = base.extend({
 
   logger: async ({}, use) => {
     await use(logger);
-  }
-
+  },
+  programPage: async ({ page }, use) => {
+    const programPage = new ProgramPage(page);
+    await use(programPage);
+  },
 });
