@@ -15,4 +15,12 @@ Feature: Manage Batch Page Navigation with UI Validation
 
  @Navigation @SubMenu
   Scenario: Verify Batch Sub-menu
+    Given Batch-Admin is on the home page after login
+    When Admin clicks "Batch" on the navigation bar
     Then Admin should see the sub-menu "Add New Batch"
+
+  @ManageBatch @Heading
+  Scenario: Batch page heading is displayed
+    Given Batch-Admin is on the home page after login
+    When Admin clicks "Batch" on the navigation bar
+    Then Admin should see the "Manage Batch" Heading

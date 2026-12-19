@@ -32,3 +32,8 @@ Then("Admin should be in the Manage Batch page", async ({ page }) => {
 Then("Admin should see the sub-menu {string}", async ({ batchPage }, subMenu) => {
   await expect(await batchPage.getAddNewBatchSubMenu()).toContainText(subMenu);
 });
+
+
+Then('Admin should see the "Manage Batch" Heading', async ({ batchPage }) => {
+    await expect(batchPage.getManageBatchHeading()).toBeVisible();
+});

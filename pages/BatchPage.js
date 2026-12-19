@@ -10,7 +10,9 @@ export class BatchPage {
     await this.batchButton.click();
   }
   getAddNewBatchSubMenu() {
-    this.batchButton.click();
     return this.addNewBatch;
+  }
+  getManageBatchHeading() {
+    return this.manageBatch;
   }
 }
