@@ -6,7 +6,11 @@ export class BatchPage {
     this.addNewBatch = page.getByRole("menuitem", { name: "Add New Batch" });
 
   }
-    async clickBatch() {
+   async clickBatch() {
     await this.batchButton.click();
+  }
+  getAddNewBatchSubMenu() {
+    this.batchButton.click();
+    return this.addNewBatch;
   }
 }

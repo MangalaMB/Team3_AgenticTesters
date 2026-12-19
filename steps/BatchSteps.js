@@ -27,3 +27,8 @@ When('Admin clicks "Batch" on the navigation bar', async ({ batchPage }) => {
 Then("Admin should be in the Manage Batch page", async ({ page }) => {
   await expect(page).toHaveURL(/batch/);
 });
+
+
+Then("Admin should see the sub-menu {string}", async ({ batchPage }, subMenu) => {
+  await expect(await batchPage.getAddNewBatchSubMenu()).toContainText(subMenu);
+});
