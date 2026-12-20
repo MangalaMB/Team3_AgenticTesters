@@ -28,6 +28,7 @@ export const test = base.extend({
   homePage: async ({ page }, use) => {
     const homePage = new HomePage(page);
     await use(homePage);
+  },
   batchPage: async ({ page }, use) => {
     const batchPage = new BatchPage(page);
     await use(batchPage);
