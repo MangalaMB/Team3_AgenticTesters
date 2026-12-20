@@ -9,7 +9,7 @@ export class ProgramPage {
     this.multipleDeleteButton = page
       .locator("mat-card-title")
       .getByRole("button");
-    this.searchBox = page.getByRole("textbox", { name: "Search" });
+    this.searchBox = page.getByRole("textbox", { name: "Search..." });
     this.tableHeaders = page.locator(".p-datatable-thead th:not(:first-child)");
     this.checkbox = page.getByRole("checkbox").nth(1);
     this.rowCheckboxes = page.locator(
@@ -32,33 +32,35 @@ export class ProgramPage {
     this.programDetailsDialog = page.getByRole("dialog", {
       name: "Program Details",
     });
-    this.activeRadioButton = page.locator('.p-radiobutton-box').first();
-    this.inactiveRadioButton = page.locator('div:nth-child(3) > #category > .p-radiobutton > .p-radiobutton-box');
+    this.activeRadioButton = page.locator(".p-radiobutton-box").first();
+    this.inactiveRadioButton = page.locator(
+      "div:nth-child(3) > #category > .p-radiobutton > .p-radiobutton-box",
+    );
 
     this.cancelButton = page.getByRole("button", { name: "Cancel" });
-    this.closeButton = page.getByRole('dialog').getByRole('button').filter({ hasText: /^$/ })
+    this.closeButton = page
+      .getByRole("dialog")
+      .getByRole("button")
+      .filter({ hasText: /^$/ });
     this.saveButton = page.getByRole("button", { name: "Save" });
     this.emptyFormSubmissionMessage = page.getByText(
       "Program name is required.",
     );
     this.statusRequiredMessage = page.getByText("Status is required.");
 
-    this.successAlertMessage = page.getByRole('alert');
+    this.successAlertMessage = page.getByRole("alert");
+    this.numberNameErrormessage = page.getByText("Enter 4–25 characters,");
   }
-
 
   async clickProgram() {
     await this.programButton.click();
   }
 
-
-
-
-async enterProgramDetails(programName) {
-
-    const randomLetters = Math.random().toString(36)
-        .replace(/[^a-z]/g, '')
-        .substring(0, 3);
+  async enterProgramDetails(programName) {
+    const randomLetters = Math.random()
+      .toString(36)
+      .replace(/[^a-z]/g, "")
+      .substring(0, 3);
 
     const uniqueProgramName = `${programName}${randomLetters}`;
 
@@ -66,11 +68,31 @@ async enterProgramDetails(programName) {
     await this.activeRadioButton.click();
 
     return uniqueProgramName;
-}
+  }
+  async enterNumericProgramName(programName) {
+    await this.nameTextBox.fill(programName);
+    await this.activeRadioButton.click();
+
+    return programName;
+  }
+  async createProgram(excelReader, programPage) {
+    const programDetails = excelReader.getExcelData(
+      "Program",
+      "ValidProgramCreation",
+    );
+    await programPage.enterProgramDetails(programDetails.Name);
+    await programPage.saveButton.click();
   }
 
-
-
-
-
-
+  async createProgramVerify(excelReader, programPage) {
+    const programDetails = excelReader.getExcelData(
+      "Program",
+      "ValidProgramCreation",
+    );
+    const uniqueProgramName = await programPage.enterProgramDetails(
+      programDetails.Name,
+    );
+    await programPage.saveButton.click();
+    return uniqueProgramName;
+  }
+}
