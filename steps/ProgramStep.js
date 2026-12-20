@@ -4,15 +4,15 @@ import { test } from "../fixtures/fixtures.js";
 
 const { Given, When, Then } = createBdd(test);
 
-Given('Admin is logged in to LMS Portal', async ({ loginPage,excelReader}) => {
-    await loginPage.navigateToLoginPage();
-      const credentials = excelReader.getExcelData("Login", "validCredentials");
-    await loginPage.enterCredentials(
-      credentials.Username,
-      credentials.Password,credentials.Role
-    );
-  },
-);
+// Given('Admin is logged in to LMS Portal', async ({ loginPage,excelReader}) => {
+//     await loginPage.navigateToLoginPage();
+//       const credentials = excelReader.getExcelData("Login", "validCredentials");
+//     await loginPage.enterCredentials(
+//       credentials.Username,
+//       credentials.Password,credentials.Role
+//     );
+//   },
+// );
 
 
 When('Admin clicks Program on the navigation bar', async ({ programPage }) => {
@@ -170,4 +170,34 @@ Then('Admin should see the Program Details form disappear', async ({ programPage
 });
 When('Admin clicks the Close button', async ({ programPage }) => {
   await programPage.closeButton.click();
+});
+
+Then('Admin should see the Program Details form disappear after clicking the Close button', async ({ programPage }) => {
+  await expect(programPage.programDetailsTitle).not.toBeVisible();
+
+});
+
+When('Admin enter valid details for mandatory fields and Click on save button', async ({ programPage,excelReader}) => {
+
+ const programDetails = excelReader.getExcelData("Program", "ValidProgramCreation");
+await programPage.enterProgramDetails(programDetails.Name);
+await programPage.saveButton.click();
+
+});
+
+Then('Admin should see the message {string}', async ({ programPage }, arg) => {
+  
+  //await expect(programPage.successAlertMessage).toBeVisible();
+      await expect(programPage.successAlertMessage).toHaveText(arg);
+
+});
+
+When('Admin enters a numeric value in the Name field', async ({}) => {
+  // Step: When Admin enters a numeric value in the Name field
+  // From: features\Program.feature:137:7
+});
+
+Then('Admin should see the validation message {string}', async ({}, arg) => {
+  // Step: Then Admin should see the validation message "This field should start with an alphabet, no special char other than a hyphen and have min 4 char"
+  // From: features\Program.feature:138:7
 });
