@@ -32,21 +32,45 @@ export class ProgramPage {
     this.programDetailsDialog = page.getByRole("dialog", {
       name: "Program Details",
     });
-    this.activeRadioButton = this.programDetailsDialog.getByText("Active", {
-      exact: true,
-    });
-    this.inactiveRadioButton = this.programDetailsDialog.getByText("Inactive", {
-      exact: true,
-    });
+    this.activeRadioButton = page.locator('.p-radiobutton-box').first();
+    this.inactiveRadioButton = page.locator('div:nth-child(3) > #category > .p-radiobutton > .p-radiobutton-box');
 
     this.cancelButton = page.getByRole("button", { name: "Cancel" });
+    this.closeButton = page.getByRole('dialog').getByRole('button').filter({ hasText: /^$/ })
     this.saveButton = page.getByRole("button", { name: "Save" });
     this.emptyFormSubmissionMessage = page.getByText(
       "Program name is required.",
     );
     this.statusRequiredMessage = page.getByText("Status is required.");
+
+    this.successAlertMessage = page.getByRole('alert');
   }
+
+
   async clickProgram() {
     await this.programButton.click();
   }
+
+
+
+
+async enterProgramDetails(programName) {
+
+    const randomLetters = Math.random().toString(36)
+        .replace(/[^a-z]/g, '')
+        .substring(0, 3);
+
+    const uniqueProgramName = `${programName}${randomLetters}`;
+
+    await this.nameTextBox.fill(uniqueProgramName);
+    await this.activeRadioButton.click();
+
+    return uniqueProgramName;
 }
+  }
+
+
+
+
+
+
