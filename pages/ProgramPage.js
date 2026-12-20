@@ -2,13 +2,51 @@ export class ProgramPage {
   constructor(page) {
     this.page = page;
     this.programButton = page.getByRole("button", { name: "Program" });
-    this.manageProgram = page.getByText('Manage Program');
-    this.addNewProgram = page.getByRole("menuitem", { name: "Add New Program" });
+    this.manageProgram = page.getByText("Manage Program");
+    this.addNewProgram = page.getByRole("menuitem", {
+      name: "Add New Program",
+    });
+    this.multipleDeleteButton = page
+      .locator("mat-card-title")
+      .getByRole("button");
+    this.searchBox = page.getByRole("textbox", { name: "Search" });
+    this.tableHeaders = page.locator(".p-datatable-thead th:not(:first-child)");
+    this.checkbox = page.getByRole("checkbox").nth(1);
+    this.rowCheckboxes = page.locator(
+      'tbody p-tablecheckbox div[role="checkbox"]',
+    );
+    this.sortIcons = page.locator("p-sorticon .p-sortable-column-icon");
+    this.tableRows = page.locator("tbody tr");
+    this.editIcons = page.locator("#editProgram");
+    this.deleteIcons = page.locator("#deleteProgram");
+    this.paginationInfo = page.getByText(/Showing \d+ to \d+ of \d+ entries/);
+    this.footerMessage = page.getByText(/In total there are \d+ programs/);
+    this.programDetailsTitle = page.getByText("Program Details");
+    this.addNewProgram = page.getByRole("menuitem", {
+      name: "Add New Program",
+    });
+    this.mandatoryAsterisks = page.getByText("*");
+    this.nameTextBox = page.getByText("Name*");
+    this.descriptionTextBox = page.getByText("Description", { exact: true });
 
+    this.programDetailsDialog = page.getByRole("dialog", {
+      name: "Program Details",
+    });
+    this.activeRadioButton = this.programDetailsDialog.getByText("Active", {
+      exact: true,
+    });
+    this.inactiveRadioButton = this.programDetailsDialog.getByText("Inactive", {
+      exact: true,
+    });
+
+    this.cancelButton = page.getByRole("button", { name: "Cancel" });
+    this.saveButton = page.getByRole("button", { name: "Save" });
+    this.emptyFormSubmissionMessage = page.getByText(
+      "Program name is required.",
+    );
+    this.statusRequiredMessage = page.getByText("Status is required.");
   }
-    async clickProgram() {
+  async clickProgram() {
     await this.programButton.click();
   }
-
-
 }
