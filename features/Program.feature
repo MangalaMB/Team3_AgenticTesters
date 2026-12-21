@@ -2,7 +2,9 @@
 Feature: Program Module
 
   Background:
-    Given Admin is logged in to LMS Portal
+    Given Admin is on login Page
+    When Admin clicks login button after entering  a valid credential
+    Then Admin should land on home page
 
   @NavigationProgram
   Scenario: Program page navigation
@@ -111,6 +113,7 @@ Feature: Program Module
     @SaveCancelButtons
     Scenario: Verify Save and Cancel buttons are displayed
       Then Admin should see Save and Cancel buttons
+
     @EmptyFormSubmission
     Scenario: Verify validation messages when submitting an empty form
       When Admin clicks the Save button without entering mandatory fields
@@ -121,18 +124,47 @@ Feature: Program Module
       When Admin clicks the Cancel button
       Then Admin should see the Program Details form disappear
 
-    # @CloseButton
-    # Scenario: Verify Close button functionality
-    #   When Admin clicks the Close button
-    #   Then Admin should see the Program Details form disappear
+    @CloseButton
+    Scenario: Verify Close button functionality
+      When Admin clicks the Close button
+      Then Admin should see the Program Details form disappear after clicking the Close button
 
-    # @ValidProgramCreation
-    # Scenario: Verify creation of a program with valid details
-    #   When Admin enters valid details for all mandatory fields
-    #   And Admin clicks the Save button
-    #   Then Admin should see the message "Successful Program created"
+    @ValidProgramCreation
+    Scenario: Verify creation of a program with valid details
+      When Admin enter valid details for mandatory fields and Click on save button
+      Then Admin should see the message "SuccessfulProgram Created Successfully"
 
-    # @NumericProgramName
-    # Scenario: Verify validation for a numeric Program Name
-    #   When Admin enters a numeric value in the Name field
-    #   Then Admin should see the validation message "This field should start with an alphabet, no special char other than a hyphen and have min 4 char"
+    @NumericProgramName
+    Scenario: Verify validation for a numeric Program Name
+      When Admin enters a numeric value in the Name field
+      Then Admin should see the validation message "Enter 4–25 characters, starting with a letter. Only letters and hyphens are allowed."
+
+    @VerifyAddedProgram
+    Scenario: Verify added Program is created
+      When Admin searches with newly created “Program Name”
+      Then Admin should see the Records of the newly created Program details
+# @EditIcon
+#   Scenario: Edit icon functionality
+#     Given Admin is on Program page
+#     When Admin clicks on Edit option for particular program
+#     Then Admin should see Program Details dialog
+# @EditProgram
+#   Scenario: Admin is on Program details dialog box
+#     Given Admin is on Program details dialog box
+#     When Admin clicks save button after editing the program name
+#     Then Admin should see “Successful Program Updated” message
+# @EditDescription
+#   Scenario: Admin is on Program details dialog box
+#     Given Admin is on Program details dialog box
+#     When Admin clicks save button after editing the description
+#     Then Admin should see “Successful Program Updated” message
+# @EditStatus
+#   Scenario: Admin is on Program details dialog box
+#     Given Admin is on Program details dialog box
+#     When Admin clicks save button after changing the status of the program
+#     Then Admin should see “Successful Program Updated” message
+# @VerifyEdit
+#   Scenario: Admin is on Program details dialog box
+#     Given Admin is on Program page
+#     When Admin searches with newly updated “Program Name”
+#     Then Admin verifies that the details are correctly updated
