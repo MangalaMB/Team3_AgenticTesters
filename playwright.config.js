@@ -6,31 +6,9 @@ import dotenv from "dotenv";
 
 dotenv.config();
 
-// Supported browsers
-const allBrowsers = [
-  { name: "chromium", device: devices["Desktop Chrome"] },
-  { name: "firefox", device: devices["Desktop Firefox"] },
-  { name: "webkit", device: devices["Desktop Safari"] },
-];
-
-// Browser selection from .env
-const selectedBrowsers = (process.env.BROWSERS || "chromium,firefox,webkit")
-  .split(",")
-  .map((browser) => browser.trim().toLowerCase());
-
-// Select active browsers
-const activeBrowsers = allBrowsers.filter((browser) =>
-  selectedBrowsers.includes(browser.name)
-);
-
-// Validate browser selection
-if (activeBrowsers.length === 0) {
-  throw new Error(
-    `No valid browsers selected: ${selectedBrowsers.join(", ")}`
-  );
-}
-
-// Playwright BDD configuration
+/**
+ * Playwright BDD Configuration
+ */
 const testDir = defineBddConfig({
   features: "./features/**/*.feature",
   steps: [
@@ -40,40 +18,62 @@ const testDir = defineBddConfig({
   ],
 });
 
+/**
+ * Playwright Test Configuration
+ */
 export default defineConfig({
   testDir,
 
-  // Global setup and output
-  globalSetup: "./utils/cleanAllure.js",
+  // Test output folder
   outputDir: "./screenshots",
 
-  // Parallel execution
-  fullyParallel: true,
-  workers: 4,
+  globalSetup: "./utils/cleanAllure.js",
 
-  // CI settings
+  // Run tests in parallel
+  fullyParallel: true,
+
+  // Fail CI build if test.only is present
   forbidOnly: !!process.env.CI,
+
+  // Retry failed tests twice in Jenkins
   retries: process.env.CI ? 2 : 0,
+
+  // Parallel workers
+  workers: process.env.CI ? 3 : undefined,
 
   // Reporters
   reporter: [
     ["line"],
     ["allure-playwright"],
-    ["html", { open: "never" }],
+    ["html"],
   ],
 
-  // Shared browser settings
+  // Shared settings
   use: {
     baseURL: process.env.BASE_URL,
     screenshot: "only-on-failure",
     trace: "on-first-retry",
   },
 
-  // Run tests on all selected browsers
-  projects: activeBrowsers.map((browser) => ({
-    name: browser.name,
-    use: {
-      ...browser.device,
+  // Browser projects
+  projects: [
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+      },
     },
-  })),
+    {
+      name: "firefox",
+      use: {
+        ...devices["Desktop Firefox"],
+      },
+    },
+    {
+      name: "webkit",
+      use: {
+        ...devices["Desktop Safari"],
+      },
+    },
+  ],
 });
