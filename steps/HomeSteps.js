@@ -142,3 +142,23 @@ Then('Admin should see logout in the 4th place', async ({ homePage }) => {
 Then('Admin should see welcome message with user name and role', async ({ homePage }) => {
   await homePage.verifyWelcomeMessage();
 });
+
+//testcase passed but not fully verified for Active and inactive user(screenshot needed for bug))
+Then('Admin should see bar chart for Active and inactive user', async ({ homePage }) => {
+  await expect(homePage.dashboardHeading).toBeVisible();
+  await expect(homePage.userBarChart).toBeVisible();
+  await expect(homePage.userBarChart).toHaveAttribute('ng-reflect-chart-type', 'bar');
+  
+});
+
+Then('Admin should see user count Note count includes Active and inactive', async ({ homePage }) => {
+  await homePage.verifyUserCountNote();
+});
+
+Then('Admin should see program count Note count includes Active and inactive', async ({ homePage }) => {
+  await homePage.verifyProgramCountNote();
+});
+
+Then('Admin should see Staff count', async ({ homePage }) => {
+  await homePage.verifyStaffCountNote();
+});

@@ -22,7 +22,19 @@ export class HomePage {
 
     this.welcomeMessage = this.page.getByText('Welcome sdet.test@gmail.com');
     this.welcomeMessageRole = this.page.getByText('Admin');
+   
+    this.dashboardHeading = page.getByText('Dashboard');
+    // Chart.js renders the bar chart inside a <canvas> element
+    this.userBarChart = page.locator('canvas[ng-reflect-chart-type="bar"]');
 
+    // this.userCountNote = page.getByText('2');
+    this.userCountNoteText = page.getByText('2User');
+    //this.userCountNote = page.locator('div').filter({ hasText: '2User' }).nth(5);
+
+    this.programCountNoteText = page.locator('div').filter({ hasText: '188Programs' }).nth(5);
+
+    this.staffCountNoteText = page.locator('div').filter({ hasText: '0Staff' }).nth(5);
+    
   }
 
   // --- Title Methods ---
@@ -64,6 +76,11 @@ export class HomePage {
     await this.welcomeMessageRole.waitFor({ state: 'visible' });
   }
 
+  async isBarChartVisible() {
+    await this.userBarChart.waitFor({ state: 'visible' });
+    return await this.userBarChart.isVisible();
+  }
+
   // --- Navigation Actions ---
 
   async clickHome() {
@@ -81,5 +98,19 @@ export class HomePage {
   async clickLogout() {
     await this.logoutNavLink.click();
   }
-}
 
+  async verifyUserCountNote() {
+
+     await this.userCountNoteText.waitFor({ state: 'visible' });
+
+  }
+
+  async verifyProgramCountNote() {
+    await this.programCountNoteText.waitFor({ state: 'visible' });
+  }
+
+  async verifyStaffCountNote() {
+    await this.staffCountNoteText.waitFor({ state: 'visible' });
+  }
+}
+  
