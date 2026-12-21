@@ -176,11 +176,11 @@ Scenario: Login Attempt with invalid role
 # @Login @TC28
 # Scenario: Login Attempt using Keyboard
 #     Given Admin is on login Page
-#     When Admin clicks login in button after entering  a valid credential through keyboard
+#     When Admin clicks login in button after entering a valid credential through keyboard
 #     Then Admin should land on home page
 
 # @Login @TC29
 # Scenario: Login Attempt using Mouse
 #     Given Admin is on login Page
-#     When Admin clicks login in button after entering  a valid credential through mouse
+#     When Admin clicks login in button after entering a valid credential through mouse
 #     Then Admin should land on homePage
