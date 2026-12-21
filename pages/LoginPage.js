@@ -28,18 +28,29 @@ export class LoginPage {
     this.passwordLabel = page.locator('label[for="password"]');
     this.loginWithSpecialCharUsername = page.getByText('Invalid username and password');
     this.LoginAttemptWithEmptyUsername = page.getByText('Please enter your user name');
+    this.loginAttemptWithInvalidRole = page.getByText('Please select correct role');
   }
 
   async navigateToLoginPage() {
     await this.page.goto("/login");
   }
-  async enterCredentials(username, password ,role) {
-    await this.username.fill(username);
-    await this.password.fill(password);
+  // //async enterCredentials(username, password ,role) {
+  //   await this.username.fill(username);
+  //   await this.password.fill(password);
+  //   await this.roleDropdown.click();
+  //   await this.page.getByText(role, { exact: true }).click();
+  //   await this.loginButton.click();
+  // }
+
+  async enterCredentials(username, password, role) {
+  await this.username.fill(username);
+  await this.password.fill(password);
+  if (role) {
     await this.roleDropdown.click();
     await this.page.getByText(role, { exact: true }).click();
-    await this.loginButton.click();
   }
+  await this.loginButton.click();
+}
   async verifyLoginPage() {
     await expect(this.username).toBeVisible();
     await expect(this.password).toBeVisible();
@@ -69,6 +80,16 @@ async isLabelLeftAlignedAbove(label, field) { // have to fix this step
 }
 errorMessage(text) {
   return this.page.getByText(text);
+}
+
+async loginWithKeyboard(username, password, role) {
+  await this.fillCredentials(username, password, role);
+  await this.loginButton.press('Enter');
+}
+
+async loginWithMouse(username, password, role) {
+  await this.fillCredentials(username, password, role);
+  await this.loginButton.click();
 }
 }
 

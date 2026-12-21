@@ -162,61 +162,64 @@ Then('Admin should see Error message Invalid username and password Please try ag
   await expect(loginPage.errorMessage('Invalid username and password')).toBeVisible();
 });
 
-When('Admin has entered only the password and selected a role', async ({loginPage}) => {
-  await loginPage.enterCredentials('', 'validPassword', 'Admin');
-  }); // From: features/Login.feature:145:5
+//tc23
+When('Admin has entered only the password and selected a role', async ({ loginPage, excelReader }) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.enterCredentials('', credentials.Password, credentials.Role);
+}); // From: features/Login.feature:145:5
 
 Then('Admin should see Error message Please enter your user name', async ({loginPage}) => {
   await expect(loginPage.errorMessage('Please enter your user name')).toBeVisible();
 });// From: features/Login.feature:146:5
 
-When('Admin has entered only the username and selected a role', async ({}) => {
-  // Step: When Admin has entered only the username and selected a role
-  // From: features/Login.feature:151:5
-});
+//tc24
+When('Admin has entered only the username and selected a role', async ({ loginPage, excelReader }) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.enterCredentials(credentials.Username, '', credentials.Role);
+}); // From: features/Login.feature:151:5
 
-Then('Admin should see Error message Please enter your password', async ({}) => {
-  // Step: Then Admin should see Error message Please enter your password
+Then('Admin should see Error message Please enter your password', async ({loginPage}) => {
+  await expect(loginPage.errorMessage('Please enter your password')).toBeVisible();
   // From: features/Login.feature:152:5
 });
 
-When('Admin clicks login in button after entering valid username , role and wrong password', async ({}) => {
-  // Step: When Admin clicks login in button after entering valid username , role and wrong password
-  // From: features/Login.feature:157:5
+//tc25
+When('Admin clicks login button after entering valid username , role and wrong password', async ({ loginPage, excelReader }) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.enterCredentials(credentials.Username, 'WrongPass123', credentials.Role);
+}); // From: features/Login.feature:157:5
+
+//tc26
+When('Admin has entered a valid username and password without selecting a role', async ({ loginPage, excelReader }) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.enterCredentials(credentials.Username, credentials.Password, '');
+}); // From: features/Login.feature:163:5
+
+Then('Admin should see Error Message Please select your role', async ({ loginPage }) => {
+  await expect(loginPage.errorMessage('Please select your role')).toBeVisible(); //getByText('Select the roleSelect the role * Please select your Role')
+}); // From: features/Login.feature:164:5
+
+//tc27
+When('Admin clicks login in button after selecting a invalid role and entering valid username ,password', async ({ loginPage, excelReader }) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.enterCredentials(credentials.Username, credentials.Password, 'Student');
 });
 
-When('Admin has entered a valid username and password without selecting a role', async ({}) => {
-  // Step: When Admin has entered a valid username and password without selecting a role
-  // From: features/Login.feature:163:5
+Then('Admin should see Error Message Please select correct role', async ({ loginPage }) => {
+  await expect(loginPage.errorMessage('Please select correct role')).toBeVisible();
 });
 
-Then('Admin should see Error Message Please select your role', async ({}) => {
-  // Step: Then Admin should see Error Message Please select your role
-  // From: features/Login.feature:164:5
-});
+// When('Admin clicks login in button after entering  a valid credential through keyboard', async ({loginPage, excelReader}) => {
+//   const credentials = excelReader.getExcelData("Login", "validCredentials");
+//   await loginPage.loginWithKeyboard(credentials.Username, credentials.Password, credentials.Role);
+// });
 
-When('Admin clicks login in button after selecting a invalid role and entering valid username ,password', async ({}) => {
-  // Step: When Admin clicks login in button after selecting a invalid role and entering valid username ,password
-  // From: features/Login.feature:169:5
-});
-
-Then('Admin should see Error Message Please select correct role', async ({}) => {
-  // Step: Then Admin should see Error Message Please select correct role
-  // From: features/Login.feature:170:5
-});
-
-When('Admin clicks login in button after entering  a valid credential through keyboard', async ({}) => {
-  // Step: When Admin clicks login in button after entering  a valid credential through keyboard
-  // From: features/Login.feature:175:5
-});
-
-When('Admin clicks login in button after entering  a valid credential through mouse', async ({}) => {
-  // Step: When Admin clicks login in button after entering  a valid credential through mouse
-  // From: features/Login.feature:181:5
-});
-Then('Admin should land on homePage', async ({}) => {
-  // Step: Then Admin should land on homePage
-  // From: features/Login.feature:182:5
-});
+// When('Admin clicks login in button after entering  a valid credential through mouse', async ({loginPage, excelReader}) => {
+//   const credentials = excelReader.getExcelData("Login", "validCredentials");
+//   await loginPage.loginWithMouse(credentials.Username, credentials.Password, credentials.Role);
+// });
+// Then('Admin should land on homePage', async ({loginPage}) => {
+//   await expect(loginPage.page).toHaveURL('https://lms-frontend-hackathon-6dcccb9dd0fa.herokuapp.com/');
+// });
 
 

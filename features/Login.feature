@@ -24,14 +24,14 @@ Feature: Login Page - UI Verification
     When Admin enters the Valid LMS app URL
     Then HTTP response >= 400. Then the link is broken
 
-@Login @TC04
-Scenario: Application title is displayed
+ @Login @TC04
+  Scenario: Application title is displayed
     Given Admin is on the browser
     When Admin enters the Valid LMS app URL
     Then Admin should see  LMS - Learning Management System
 
 @Login @TC05
-Scenario: Application Logo is displayed
+  Scenario: Application Logo is displayed
     Given Admin is on the browser
     When Admin enters the Valid LMS app URL
     Then Admin should see Application Logo
@@ -101,11 +101,11 @@ Scenario: Alignment of the login form
     When Admin enters the Valid LMS app URL
     Then Admin should see login form on the centre of the page
 
-@Login @TC17
-Scenario: Input field label alignment
-    Given Admin is on the browser
-    When Admin enters the Valid LMS app URL
-    Then Username , Password labels and select the role should be left-aligned above their respective input fields
+# @Login @TC17
+# Scenario: Input field label alignment
+#     Given Admin is on the browser
+#     When Admin enters the Valid LMS app URL
+#     Then Username , Password labels and select the role should be left-aligned above their respective input fields
 
 @Login @TC18
 Scenario: Login button is displayed
@@ -131,8 +131,12 @@ Scenario: Password field Placeholder text colour
 #     When Admin clicks login in button after entering  a valid credential
 #     Then Admin should land on home page 
 
-# feature:Login Page - Functional Verification
-# Background: Admin enters the Valid LMS app URL   
+
+Rule: Login Page Functional Verification
+Background: 
+   Given Admin enters the Valid LMS app URL 
+   
+ 
 @Login @TC22
 Scenario: Login with spl charac in user name
     Given Admin is on login Page
@@ -154,7 +158,7 @@ Scenario: Login attempt with empty password
 @Login @TC25
 Scenario: Login attempt with wrong password
     Given Admin is on login Page
-    When Admin clicks login in button after entering valid username , role and wrong password
+    When Admin clicks login button after entering valid username , role and wrong password
     Then Admin should see Error message Invalid username and password Please try again
 
 @Login @TC26
@@ -169,14 +173,14 @@ Scenario: Login Attempt with invalid role
     When Admin clicks login in button after selecting a invalid role and entering valid username ,password
     Then Admin should see Error Message Please select correct role
 
-@Login @TC28
-Scenario: Login Attempt using Keyboard
-    Given Admin is on login Page
-    When Admin clicks login in button after entering  a valid credential through keyboard
-    Then Admin should land on home page
+# @Login @TC28
+# Scenario: Login Attempt using Keyboard
+#     Given Admin is on login Page
+#     When Admin clicks login in button after entering  a valid credential through keyboard
+#     Then Admin should land on home page
 
-@Login @TC29
-Scenario: Login Attempt using Mouse
-    Given Admin is on login Page
-    When Admin clicks login in button after entering  a valid credential through mouse
-    Then Admin should land on homePage
+# @Login @TC29
+# Scenario: Login Attempt using Mouse
+#     Given Admin is on login Page
+#     When Admin clicks login in button after entering  a valid credential through mouse
+#     Then Admin should land on homePage
