@@ -53,4 +53,24 @@ Feature: Home Page
     When Admin clicks login in button after entering  a valid credential
     Then Admin should see welcome message with user name and role
 
+@BarChartDisplay
+  Scenario: Bar chart is displayed 
+    When Admin clicks login in button after entering  a valid credential
+    Then Admin should see bar chart for Active and inactive user
+
+@UserCount
+  Scenario: User count card presence
+    When Admin clicks login in button after entering  a valid credential
+    Then Admin should see user count Note count includes Active and inactive    
+
+@ProgramCount
+  Scenario: Program count card presence
+    When Admin clicks login in button after entering  a valid credential
+    Then Admin should see program count Note count includes Active and inactive
+
+@StaffCount
+  Scenario: Staff count card presence
+    When Admin clicks login in button after entering  a valid credential
+    Then Admin should see Staff count   
+
 
