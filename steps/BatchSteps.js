@@ -451,23 +451,29 @@ When('Admin clicks on Arrow next to batch name', async ({batchPage}) => {
 });
 
 Then('Admin should See the batch details sorted by batch Name in Ascending order', async ({batchPage}) => {
-  await expect(async () => {
-    const names = await batchPage.getColumnValues(2);
-    const sortedNames = [...names].sort((a, b) => a.localeCompare(b));
-    expect(names).toEqual(sortedNames);
-  }).toPass({ timeout: 5000 });
+  await batchPage.page.waitForTimeout(1000);
+  const names = await batchPage.getColumnValues(2);
+  const sortedNames = names.slice();
+  sortedNames.sort(function (a, b) {
+    return a.localeCompare(b);
+  });
+  expect(names).toEqual(sortedNames);
 });
+
 //tc8
 Given('Admin is in Batch page where Batch names are sorted in ascending order', async ({batchPage}) => {
  await batchPage.getBatchNameSortIcon().click(); 
+ await batchPage.page.waitForTimeout(1000);
 });
 
 Then('Admin should See the batch Name is sorted in Descending order', async ({batchPage}) => {
-  await expect(async () => {
-    const names = await batchPage.getColumnValues(2);
-    const sortedNames = [...names].sort((a, b) => b.localeCompare(a));
-    expect(names).toEqual(sortedNames);
-  }).toPass({ timeout: 5000 });
+  await batchPage.page.waitForTimeout(1000);
+  const names = await batchPage.getColumnValues(2);
+  const sortedNames = names.slice();
+  sortedNames.sort(function (a, b) {
+    return b.localeCompare(a);
+  });
+  expect(names).toEqual(sortedNames);
 });
 //tc9
 When('Admin clicks on Arrow next to batch description', async ({batchPage}) => {
@@ -475,17 +481,27 @@ When('Admin clicks on Arrow next to batch description', async ({batchPage}) => {
 });
 
 Then('Admin should See the batch Description is sorted in Ascending order', async ({batchPage}) => {
-   await expect(async () => {
-    const descriptions = await batchPage.getColumnValues(3);
-    const sortedDescriptions = [...descriptions].sort((a, b) => a.localeCompare(b));
-    expect(descriptions).toEqual(sortedDescriptions);
-  }).toPass({ timeout: 5000 });
+   await batchPage.page.waitForTimeout(1000);
+  const descriptions = await batchPage.getColumnValues(3);
+  const sortedDescriptions = descriptions.slice();
+  sortedDescriptions.sort(function (a, b) {
+    return a.localeCompare(b);
+  });
+  expect(descriptions).toEqual(sortedDescriptions);
 });
 //tc10
 Given('Admin is in Batch page where Batch descriptions are sorted in ascending order', async ({batchPage}) => {
   await batchPage.getBatchDescriptionSortIcon().click();
+  await batchPage.page.waitForTimeout(1000);
 });
 Then('Admin  should See the batch Description is sorted in Descending order', async ({batchPage}) => {
+   await batchPage.page.waitForTimeout(1000);
+  const descriptions = await batchPage.getColumnValues(3);
+  const sortedDescriptions = descriptions.slice();
+  sortedDescriptions.sort(function (a, b) {
+    return b.localeCompare(a);
+  });
+  expect(descriptions).toEqual(sortedDescriptions);
   
 });
 //tc11
@@ -494,20 +510,23 @@ When('Admin clicks on Arrow next to Number of classes', async ({batchPage}) => {
 });
 
 Then('Admin should see the batch details sorted by number of classes in ascending order', async ({batchPage}) => {
- await expect(async () => {
-    const descriptions = await batchPage.getColumnValues(3);
-    const sortedDescriptions = [...descriptions].sort((a, b) => b.localeCompare(a));
-    expect(descriptions).toEqual(sortedDescriptions);
-  }).toPass({ timeout: 5000 });
+  await batchPage.page.waitForTimeout(1000);
+  const classes = await batchPage.getColumnValues(5);
+  const sortedClasses = classes.slice();
+  sortedClasses.sort(function (a, b) {
+    return Number(a) - Number(b);
+  });
+  expect(classes).toEqual(sortedClasses);
 });
 
 //tc12
 Given('Admin is in batch page where number of classes are sorted in ascending order', async ({batchPage}) => {
   await batchPage.getNumberOfClassesSortIcon().click();
+  await batchPage.page.waitForTimeout(1000);
 });
 
-
-  Then('Admin should see the batch details sorted by number of classes in descending order', async ({ batchPage }) => {
+ Then('Admin should see the batch details sorted by number of classes in descending order', async ({ batchPage }) => {
+  await batchPage.page.waitForTimeout(1000);
   const classes = await batchPage.getColumnValues(5);
   const sortedClasses = classes.slice();
   sortedClasses.sort(function (a, b) {

@@ -1,30 +1,25 @@
 Feature: Login Page - UI Verification
 
-  @Login @TC21
-  Scenario: Successful login with valid credentials
-    Given Admin is on login Page
-    When Admin clicks login button after entering  a valid credential
-    Then Admin should land on home page
-    
-  @Login @TC01
+  
+@Login @TC01
    Scenario: Login page is displayed successfully
     Given Admin is on the browser
     When Admin enters the Valid LMS app URL
     Then Admin should land on the login page
 
-  @Login @TC02
+@Login @TC02
   Scenario: Access app with invalid URL
     Given Admin is on the browser
     When Admin enters the Invalid LMS app URL
     Then Admin should receive application error
 
-  @Login @TC03
+@Login @TC03
    Scenario: Broken link verification
     Given Admin is on the browser
     When Admin enters the Valid LMS app URL
     Then HTTP response >= 400. Then the link is broken
 
- @Login @TC04
+@Login @TC04
   Scenario: Application title is displayed
     Given Admin is on the browser
     When Admin enters the Valid LMS app URL
@@ -124,15 +119,14 @@ Scenario: Password field Placeholder text colour
     When Admin enters the Valid LMS app URL
     Then Admin should see password text in gray color
 
+@Login @TC21
+Scenario: Successful login with valid credentials
+    Given Admin is on login Page
+    When Admin clicks login button after entering  a valid credential
+    Then Admin should land on home page
+
  
-# @Login @TC21
-#  Scenario: Successful login with valid credentials
-#     Given Admin is on login Page
-#     When Admin clicks login in button after entering  a valid credential
-#     Then Admin should land on home page 
-
-
-Rule: Login Page Functional Verification
+ Rule: Login Page Functional Verification
 Background: 
    Given Admin enters the Valid LMS app URL 
    
