@@ -274,4 +274,7 @@ export class ProgramPage {
     await this.rowCheckboxes.nth(0).click();
     await this.rowCheckboxes.nth(1).click();
   }
+  async searchDeletedProgram() {
+  await this.searchBox.fill(this.createdProgramName);
+}
 }
