@@ -52,8 +52,7 @@ Then('Admin should land on the login page', async ({loginPage}) => {
 
 //tc03
 Then('HTTP response >= {int}. Then the link is broken', async ({}, arg) => {
-  // Step: Then HTTP response >= 400. Then the link is broken
-  // From: features/Login.feature:25:5
+  // bug
 });
 
 //tc04 no seperate locator for application title as its a image 
@@ -117,13 +116,13 @@ Then('Admin should see {string} placeholder in dropdown', async ({loginPage}, ar
 Then('Admin should see {string}, {string} ,{string} options in dropdown', async ({loginPage}, arg, arg1, arg2) => {
   await loginPage.openRoleDropdown();
   await expect(loginPage.roleOptions).toHaveText([arg, arg1, arg2]);
-}); // From: features/Login.feature:96:5
+}); 
 
 //tc16
 Then('Admin should see login form on the centre of the page', async ({loginPage}) => {
   const offset = await loginPage.getFormHorizontalOffset();
   expect(offset).toBeLessThan(10); 
-  // From: features/Login.feature:102:5
+  
 });
 
 //tc17 have to fix this step 
@@ -131,27 +130,25 @@ Then('Username , Password labels and select the role should be left-aligned abov
   expect(await loginPage.isLabelLeftAlignedAbove(loginPage.userLabel, loginPage.username)).toBe(true);
   expect(await loginPage.isLabelLeftAlignedAbove(loginPage.passwordLabel, loginPage.password)).toBe(true);
   expect(await loginPage.isLabelLeftAlignedAbove(loginPage.roleLabel, loginPage.roleSelect)).toBe(true);
-}); // From: features/Login.feature:108:5
+}); 
 
 
 //tc18
 Then('Admin should see login button', async ({loginPage}) => {
   await expect(loginPage.loginButton).toBeVisible();
-  // Step: Then Admin should see login button
-  // From: features/Login.feature:114:5
+  
 });
 
 //tc19
 Then('Admin should see user text in gray color', async ({loginPage}) => {
  await expect(loginPage.userLabel).toHaveCSS('color', 'rgba(0, 0, 0, 0.54)');
 });
-  //await expect(loginPage.userLabel).toHaveCSS('color', 'gray');
-  // From: features/Login.feature:120:5
+  
 
 //tc20
 Then('Admin should see password text in gray color', async ({ loginPage }) => {
   await expect(loginPage.passwordLabel).toHaveCSS('color', 'rgba(0, 0, 0, 0.54)');
-}); // From: features/Login.feature:125:5
+}); 
 
 //tc22
 When('Admin clicks login button after entering special character in username', async ({loginPage}) => {
@@ -166,7 +163,7 @@ Then('Admin should see Error message Invalid username and password Please try ag
 When('Admin has entered only the password and selected a role', async ({ loginPage, excelReader }) => {
   const credentials = excelReader.getExcelData("Login", "validCredentials");
   await loginPage.enterCredentials('', credentials.Password, credentials.Role);
-}); // From: features/Login.feature:145:5
+}); 
 
 Then('Admin should see Error message Please enter your user name', async ({loginPage}) => {
   await expect(loginPage.errorMessage('Please enter your user name')).toBeVisible();
@@ -176,28 +173,26 @@ Then('Admin should see Error message Please enter your user name', async ({login
 When('Admin has entered only the username and selected a role', async ({ loginPage, excelReader }) => {
   const credentials = excelReader.getExcelData("Login", "validCredentials");
   await loginPage.enterCredentials(credentials.Username, '', credentials.Role);
-}); // From: features/Login.feature:151:5
-
+}); 
 Then('Admin should see Error message Please enter your password', async ({loginPage}) => {
   await expect(loginPage.errorMessage('Please enter your password')).toBeVisible();
-  // From: features/Login.feature:152:5
+  
 });
 
 //tc25
 When('Admin clicks login button after entering valid username , role and wrong password', async ({ loginPage, excelReader }) => {
   const credentials = excelReader.getExcelData("Login", "validCredentials");
   await loginPage.enterCredentials(credentials.Username, 'WrongPass123', credentials.Role);
-}); // From: features/Login.feature:157:5
-
+}); 
 //tc26
 When('Admin has entered a valid username and password without selecting a role', async ({ loginPage, excelReader }) => {
   const credentials = excelReader.getExcelData("Login", "validCredentials");
   await loginPage.enterCredentials(credentials.Username, credentials.Password, '');
-}); // From: features/Login.feature:163:5
+}); 
 
 Then('Admin should see Error Message Please select your role', async ({ loginPage }) => {
   await expect(loginPage.errorMessage('Please select your role')).toBeVisible(); //getByText('Select the roleSelect the role * Please select your Role')
-}); // From: features/Login.feature:164:5
+}); 
 
 //tc27
 When('Admin clicks login in button after selecting a invalid role and entering valid username ,password', async ({ loginPage, excelReader }) => {
@@ -209,17 +204,17 @@ Then('Admin should see Error Message Please select correct role', async ({ login
   await expect(loginPage.errorMessage('Please select correct role')).toBeVisible();
 });
 
-// When('Admin clicks login in button after entering  a valid credential through keyboard', async ({loginPage, excelReader}) => {
-//   const credentials = excelReader.getExcelData("Login", "validCredentials");
-//   await loginPage.loginWithKeyboard(credentials.Username, credentials.Password, credentials.Role);
-// });
+When('Admin clicks login in button after entering  a valid credential through keyboard', async ({loginPage, excelReader}) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.loginWithKeyboard(credentials.Username, credentials.Password, credentials.Role);
+});
 
-// When('Admin clicks login in button after entering  a valid credential through mouse', async ({loginPage, excelReader}) => {
-//   const credentials = excelReader.getExcelData("Login", "validCredentials");
-//   await loginPage.loginWithMouse(credentials.Username, credentials.Password, credentials.Role);
-// });
-// Then('Admin should land on homePage', async ({loginPage}) => {
-//   await expect(loginPage.page).toHaveURL('https://lms-frontend-hackathon-6dcccb9dd0fa.herokuapp.com/');
-// });
+When('Admin clicks login in button after entering  a valid credential through mouse', async ({loginPage, excelReader}) => {
+  const credentials = excelReader.getExcelData("Login", "validCredentials");
+  await loginPage.loginWithMouse(credentials.Username, credentials.Password, credentials.Role);
+});
+Then('Admin should land on homePage', async ({loginPage}) => {
+  await expect(loginPage.page).toHaveURL('https://lms-frontend-hackathon-6dcccb9dd0fa.herokuapp.com/');
+});
 
 

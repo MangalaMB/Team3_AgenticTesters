@@ -55,6 +55,9 @@ export class BatchPage {
     this.firstPageLink = page.getByRole('button', { name: '1' });
     this.secondPageLink = page.getByRole('button', { name: '2' });
     this.lastPageLink = page.getByRole('button').filter({ hasText: /^$/ }).nth(3);
+        // Search & Sort
+    this.tableRows = this.batchTable.locator("tbody tr");
+
   }
 
   async clickBatch() {
@@ -297,4 +300,23 @@ export class BatchPage {
   async searchBatchByName(batchName) {
     await this.searchInput.fill(batchName);
   } 
-}
+
+  //batch search bar and batch sort 
+  
+  getTableRows() {
+    return this.tableRows;
+  }
+
+  async getColumnValues(columnNumber) {
+    const cells = this.tableRows.locator("td:nth-child(" + columnNumber + ")");
+    const texts = await cells.allInnerTexts();
+
+    const values = [];
+    for (const text of texts) {
+      values.push(text.trim());
+    }
+    return values;
+  }
+
+  }
+

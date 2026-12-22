@@ -31,12 +31,20 @@ export class HomePage {
     this.userCountNoteText = page.getByText('2User');
     //this.userCountNote = page.locator('div').filter({ hasText: '2User' }).nth(5);
 
-    this.programCountNoteText = page.locator('div').filter({ hasText: '188Programs' }).nth(5);
+  // Replace the hardcoded '188Programs' and .nth(5) with a dynamic regex:
+this.programCountNoteText = page.locator('div').filter({ hasText: /^\s*\d+\s*Programs\s*$/i }).last();
 
-    this.staffCountNoteText = page.locator('div').filter({ hasText: '0Staff' }).nth(5);
-    
+
+    this.staffCountNoteText = page.locator('div').filter({ hasText: /^\s*\d+\s*Staff\s*$/ }).last();
+
+    this.batchCountNoteText = page.locator('div').filter({ hasText: /^\d+\s*Batches$/ }).last();
+
+    this.staffTable = page.locator('table').filter({ hasText: 'Staff' });
+
+    // this.staffTableHeader = page.getByText('Staff Data#First NameLast');
+
+     
   }
-
   // --- Title Methods ---
 
   async getRawTitleText() {
@@ -109,8 +117,23 @@ export class HomePage {
     await this.programCountNoteText.waitFor({ state: 'visible' });
   }
 
-  async verifyStaffCountNote() {
+   async verifyStaffCountNote() {
     await this.staffCountNoteText.waitFor({ state: 'visible' });
+    const text = await this.staffCountNoteText.textContent();
+    expect(text).toMatch(/^\s*\d+\s*Staff\s*$/);
+  }
+
+  async verifyBatchCountNote() {
+    await this.batchCountNoteText.waitFor({ state: 'visible' });
+    const text = await this.batchCountNoteText.textContent();
+    expect(text).toMatch(/^\d+\s*Batches$/);
+  }
+
+  async verifyStaffTablePresence() {
+    
+    // await this.page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await this.staffTable.waitFor({ state: 'visible' });
+    return await this.staffTable.isVisible();
   }
 }
   
