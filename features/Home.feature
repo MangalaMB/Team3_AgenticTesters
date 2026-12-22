@@ -73,4 +73,12 @@ Feature: Home Page
     When Admin clicks login in button after entering  a valid credential
     Then Admin should see Staff count   
 
+@BatchCount
+  Scenario: Batch count card presence
+    When Admin clicks login in button after entering  a valid credential
+    Then Admin should see Batch count
 
+# @StaffTable
+#   Scenario: Staff Table Presence
+#     When Admin clicks login in button after entering  a valid credential
+#     Then Admin should see the Staff Data table
