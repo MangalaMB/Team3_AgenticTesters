@@ -162,3 +162,13 @@ Then('Admin should see program count Note count includes Active and inactive', a
 Then('Admin should see Staff count', async ({ homePage }) => {
   await homePage.verifyStaffCountNote();
 });
+
+Then('Admin should see Batch count', async ({ homePage }) => {
+  await homePage.verifyBatchCountNote();
+});
+
+Then('Admin should see the Staff Data table', async ({ homePage }) => {
+  
+  await homePage.verifyStaffTablePresence();
+});
+
