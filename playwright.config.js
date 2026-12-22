@@ -26,9 +26,7 @@ export default defineConfig({
 
   // Test output folder
   outputDir: "./screenshots",
-
   globalSetup: "./utils/cleanAllure.js",
-
   // Run tests in parallel
   fullyParallel: true,
 
