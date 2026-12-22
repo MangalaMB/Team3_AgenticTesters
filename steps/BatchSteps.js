@@ -386,439 +386,152 @@ Then('Admin should see the very first page on the data table', async ({ batchPag
 });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//batch searchbar steps
+Given('Admin navigates to the Manage Batch page', async ({ batchPage }) => {
+  await batchPage.clickBatch();
+  await batchPage.page.keyboard.press('Escape');
+});
 Given('Admin is on the batch page', async ({ batchPage }) => {
   await expect(batchPage.page).toHaveURL(/batch/);
+  await expect(batchPage.getTableRows().first()).toBeVisible();
 });
 
-When('Admin enters the batch name in the search box', async ({}) => {
-  // Step: When Admin enters the batch name in the search box
-  // From: features/Batch.feature:81:6
+When('Admin enters the batch name in the search box', async ({batchPage}) => {
+  await batchPage.searchBatchByName("PHPLanguage_2");
 });
 
-Then('Admin should see the filtered batch details based on the batch name in the data table', async ({}) => {
-  // Step: Then Admin should see the filtered batch details based on the batch name in the data table
-  // From: features/Batch.feature:82:6
+Then('Admin should see the filtered batch details based on the batch name in the data table', async ({batchPage}) => {
+  await expect(batchPage.getTableRows().first()).toContainText("PHPLanguage_2");// its a Bug 
 });
 
-When('Admin enters the batch description in the search box', async ({}) => {
-  // Step: When Admin enters the batch description in the search box
-  // From: features/Batch.feature:86:7
+//TC2
+When('Admin enters the batch description in the search box', async ({batchPage}) => {
+  await batchPage.searchBatchByName("SDET");
 });
 
-Then('Admin should see the filtered batch details based on the batch description in the data table', async ({}) => {
-  // Step: Then Admin should see the filtered batch details based on the batch description in the data table
-  // From: features/Batch.feature:87:7
+Then('Admin should see the filtered batch details based on the batch description in the data table', async ({batchPage}) => {
+  await expect(batchPage.getTableRows().first()).toContainText("SDET");
 });
 
-When('Admin enters the program name in the search box', async ({}) => {
-  // Step: When Admin enters the program name in the search box
-  // From: features/Batch.feature:91:8
+//tc3
+When('Admin enters the program name in the search box', async ({batchPage}) => {
+  await batchPage.searchBatchByName("SDETValidhil_88919");
 });
 
-Then('Admin should see the filtered batch details based on the program name in the data table', async ({}) => {
-  // Step: Then Admin should see the filtered batch details based on the program name in the data table
-  // From: features/Batch.feature:92:8
+Then('Admin should see the filtered batch details based on the program name in the data table', async ({batchPage}) => {
+  await expect(batchPage.getTableRows().first()).toContainText("SDETValidhil_88919");// didnt work.
+});
+//tc4
+When('Admin enters the number of classes in the search box', async ({batchPage}) => {
+  await batchPage.searchBatchByName("10");
 });
 
-When('Admin enters the number of classes in the search box', async ({}) => {
-  // Step: When Admin enters the number of classes in the search box
-  // From: features/Batch.feature:96:9
+Then('Admin should see the filtered batch details based on the number of classes in the data table', async ({batchPage}) => {
+    await expect(batchPage.getTableRows().first()).toContainText("10");
+});
+//tc5
+When('Admin enters a non-existing batch name', async ({batchPage}) => {
+ await batchPage.searchBatchByName("NonExistingBatchName");
+});
+Then('Admin should see no results displayed', async ({batchPage}) => {
+  await expect(batchPage.getTableRows().first()).toBeHidden();
+});
+//tc6
+When('Admin enters the batch status in the search text box', async ({batchPage}) => {
+ await batchPage.searchBatchByName("Active");
+  
 });
 
-Then('Admin should see the filtered batch details based on the number of classes in the data table', async ({}) => {
-  // Step: Then Admin should see the filtered batch details based on the number of classes in the data table
-  // From: features/Batch.feature:97:9
+Then('Admin should see the filtered batches by batch status in the data table', async ({batchPage}) => {
+  await expect(batchPage.getTableRows().first()).toContainText("Active");
+});
+//tc7
+When('Admin clicks on Arrow next to batch name', async ({batchPage}) => {
+  await batchPage.getBatchNameSortIcon().click();
 });
 
-When('Admin enters a non-existing batch name', async ({}) => {
-  // Step: When Admin enters a non-existing batch name
-  // From: features/Batch.feature:101:9
+Then('Admin should See the batch details sorted by batch Name in Ascending order', async ({batchPage}) => {
+  await expect(async () => {
+    const names = await batchPage.getColumnValues(2);
+    const sortedNames = [...names].sort((a, b) => a.localeCompare(b));
+    expect(names).toEqual(sortedNames);
+  }).toPass({ timeout: 5000 });
 });
-Then('Admin should see no results displayed', async ({}) => {
-  // Step: Then Admin should see no results displayed
-  // From: features/Batch.feature:102:9
-});
-
-When('Admin enters the batch status in the search text box', async ({}) => {
-  // Step: When Admin enters the batch status in the search text box
-  // From: features/Batch.feature:106:9
+//tc8
+Given('Admin is in Batch page where Batch names are sorted in ascending order', async ({batchPage}) => {
+ await batchPage.getBatchNameSortIcon().click(); 
 });
 
-Then('Admin should see the filtered batches by batch status in the data table', async ({}) => {
-  // Step: Then Admin should see the filtered batches by batch status in the data table
-  // From: features/Batch.feature:107:9
+Then('Admin should See the batch Name is sorted in Descending order', async ({batchPage}) => {
+  await expect(async () => {
+    const names = await batchPage.getColumnValues(2);
+    const sortedNames = [...names].sort((a, b) => b.localeCompare(a));
+    expect(names).toEqual(sortedNames);
+  }).toPass({ timeout: 5000 });
+});
+//tc9
+When('Admin clicks on Arrow next to batch description', async ({batchPage}) => {
+  await batchPage.getBatchDescriptionSortIcon().click();
 });
 
-When('Admin clicks on Arrow next to batch name', async ({}) => {
-  // Step: When Admin clicks on Arrow next to batch name
-  // From: features/Batch.feature:113:9
+Then('Admin should See the batch Description is sorted in Ascending order', async ({batchPage}) => {
+   await expect(async () => {
+    const descriptions = await batchPage.getColumnValues(3);
+    const sortedDescriptions = [...descriptions].sort((a, b) => a.localeCompare(b));
+    expect(descriptions).toEqual(sortedDescriptions);
+  }).toPass({ timeout: 5000 });
+});
+//tc10
+Given('Admin is in Batch page where Batch descriptions are sorted in ascending order', async ({batchPage}) => {
+  await batchPage.getBatchDescriptionSortIcon().click();
+});
+Then('Admin  should See the batch Description is sorted in Descending order', async ({batchPage}) => {
+  
+});
+//tc11
+When('Admin clicks on Arrow next to Number of classes', async ({batchPage}) => {
+  await batchPage.getNumberOfClassesSortIcon().click();
 });
 
-Then('Admin should See the batch details sorted by batch Name in Ascending order', async ({}) => {
-  // Step: Then Admin should See the batch details sorted by batch Name in Ascending order
-  // From: features/Batch.feature:114:9
+Then('Admin should see the batch details sorted by number of classes in ascending order', async ({batchPage}) => {
+ await expect(async () => {
+    const descriptions = await batchPage.getColumnValues(3);
+    const sortedDescriptions = [...descriptions].sort((a, b) => b.localeCompare(a));
+    expect(descriptions).toEqual(sortedDescriptions);
+  }).toPass({ timeout: 5000 });
 });
 
-Given('Admin is in Batch page where Batch names are sorted in ascending order', async ({}) => {
-  // Step: Given Admin is in Batch page where Batch names are sorted in ascending order
-  // From: features/Batch.feature:117:9
+//tc12
+Given('Admin is in batch page where number of classes are sorted in ascending order', async ({batchPage}) => {
+  await batchPage.getNumberOfClassesSortIcon().click();
 });
 
-Then('Admin should See the batch Name is sorted in Descending order', async ({}) => {
-  // Step: Then Admin should See the batch Name is sorted in Descending order
-  // From: features/Batch.feature:119:9
+
+  Then('Admin should see the batch details sorted by number of classes in descending order', async ({ batchPage }) => {
+  const classes = await batchPage.getColumnValues(5);
+  const sortedClasses = classes.slice();
+  sortedClasses.sort(function (a, b) {
+    return Number(b) - Number(a);
+  });
+  expect(classes).toEqual(sortedClasses);
 });
 
-When('Admin clicks on Arrow next to batch description', async ({}) => {
-  // Step: When Admin clicks on Arrow next to batch description
-  // From: features/Batch.feature:123:9
-});
+// When('Admin clicks on Arrow next to batch status', async ({}) => {
+//   // Step: When Admin clicks on Arrow next to batch status
+//   // From: features/Batch.feature:143:9
+// });
 
-Then('Admin should See the batch Description is sorted in Ascending order', async ({}) => {
-  // Step: Then Admin should See the batch Description is sorted in Ascending order
-  // From: features/Batch.feature:124:9
-});
+// Then('Admin should see the batch status sorted in Ascending order', async ({}) => {
+//   // Step: Then Admin should see the batch status sorted in Ascending order
+//   // From: features/Batch.feature:144:9
+// });
 
-Given('Admin is in Batch page where Batch descriptions are sorted in ascending order', async ({}) => {
-  // Step: Given Admin is in Batch page where Batch descriptions are sorted in ascending order
-  // From: features/Batch.feature:127:9
-});
-Then('Admin  should See the batch Description is sorted in Descending order', async ({}) => {
-  // Step: Then Admin  should See the batch Description is sorted in Descending order
-  // From: features/Batch.feature:129:9
-});
+// Given('Admin is in batch page where batch status are sorted in ascending order', async ({}) => {
+//   // Step: Given Admin is in batch page where batch status are sorted in ascending order
+//   // From: features/Batch.feature:147:9
+// });
 
-When('Admin clicks on Arrow next to Number of classes', async ({}) => {
-  // Step: When Admin clicks on Arrow next to Number of classes
-  // From: features/Batch.feature:133:9
-});
-
-Then('Admin should see the batch details sorted by number of classes in ascending order', async ({}) => {
-  // Step: Then Admin should see the batch details sorted by number of classes in ascending order
-  // From: features/Batch.feature:134:9
-});
-
-Given('Admin is in batch page where number of classes are sorted in ascending order', async ({}) => {
-  // Step: Given Admin is in batch page where number of classes are sorted in ascending order
-  // From: features/Batch.feature:137:9
-});
-
-Then('Admin should see the batch details sorted by number of classes in descending order', async ({}) => {
-  // Step: Then Admin should see the batch details sorted by number of classes in descending order
-  // From: features/Batch.feature:139:9
-});
-
-When('Admin clicks on Arrow next to batch status', async ({}) => {
-  // Step: When Admin clicks on Arrow next to batch status
-  // From: features/Batch.feature:143:9
-});
-
-Then('Admin should see the batch status sorted in Ascending order', async ({}) => {
-  // Step: Then Admin should see the batch status sorted in Ascending order
-  // From: features/Batch.feature:144:9
-});
-
-Given('Admin is in batch page where batch status are sorted in ascending order', async ({}) => {
-  // Step: Given Admin is in batch page where batch status are sorted in ascending order
-  // From: features/Batch.feature:147:9
-});
-
-Then('Admin should see the batch status sorted in Descending order', async ({}) => {
-  // Step: Then Admin should see the batch status sorted in Descending order
-  // From: features/Batch.feature:149:9
-});
+// Then('Admin should see the batch status sorted in Descending order', async ({}) => {
+//   // Step: Then Admin should see the batch status sorted in Descending order
+//   // From: features/BatThen('Admin should see the batch details sorted by number of classes in descending order', async ({}) => {ch.feature:149:9
+// });

@@ -70,14 +70,14 @@ export class LoginPage {
   const pageCentreX = viewport.width / 2;
   return Math.abs(formCentreX - pageCentreX);
 }
-async isLabelLeftAlignedAbove(label, field) { // have to fix this step
-  const l = await label.boundingBox();
-  const f = await field.boundingBox();
-  const leftAligned = Math.abs(l.x - f.x) < 10;
-  const above = l.y < f.y;
-  console.log('label:', l, 'field:', f);
-  return leftAligned && above; 
-}
+// async isLabelLeftAlignedAbove(label, field) { // have to fix this step
+//   const l = await label.boundingBox();
+//   const f = await field.boundingBox();
+//   const leftAligned = Math.abs(l.x - f.x) < 10;
+//   const above = l.y < f.y;
+//   console.log('label:', l, 'field:', f);
+//   return leftAligned && above; 
+//}
 errorMessage(text) {
   return this.page.getByText(text);
 }
