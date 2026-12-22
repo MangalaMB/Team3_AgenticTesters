@@ -171,33 +171,43 @@ Feature: Program Module
       Given Admin is on Program details dialog box
       When Admin clicks save button after changing the status of the program
       Then Admin should see Successful "Program Updated" message
-  # # DELETE PROGRAM - FUNCTIONAL VALIDATION
-  # Rule: Delete Program Functional validation
-  #   Background:
-  #     Given Admin navigates to program page after logged in
-  #   @DisplayDeleteConfirmation
-  #   Scenario: Display Delete Confirmation
-  #     When Admin creates and searches for a new Program
-  #     Then Admin should see the Records of the newly created Program details
-  #     When Admin clicks on delete icon for the newly created Program
-  #     Then Admin should see the Confirm deletion dialog box
-  #   @DeleteProgramChaining
-  #   Scenario: Verify Program deletion and deleted Program visibility
-  #     When Admin creates and searches for a new Program
-  #     Then Admin should see the Records of the newly created Program details
-  #     When Admin clicks on delete icon for the newly created Program
-  #     Then Admin should see the Confirm deletion dialog box
-  #     When Admin clicks on "Yes" button
-  #     Then Admin should see "Successful Program Deleted" message
-  #     When Admin searches for the deleted Program name
-  #     Then Admin should see zero results
-  #   @CancelProgramDeletion
-  #   Scenario: Cancel Program Deletion
-  #     Given Admin creates and opens the delete confirmation dialog for a Program
-  #     When Admin clicks on "No" button
-  #     Then Admin should see the Confirmation form disappear
-  #   @CloseDeleteConfirmation
-  #   Scenario: Close Delete Confirmation
-  #     Given Admin creates and opens the delete confirmation dialog for a Program
-  #     When Admin clicks on "X" button
-  #     Then Admin should see the Confirm Deletion form disappear
+  # DELETE PROGRAM - FUNCTIONAL VALIDATION
+  Rule: Delete Program Functional validation
+
+    Background:
+      Given Admin navigates to program page after logged in
+
+    @DisplayDeleteConfirmation
+    Scenario: Display Delete Confirmation
+      When Admin creates and searches for a new Program
+      Then Admin should see the Records of the newly created Program details
+      When Admin clicks on delete icon for the newly created Program
+      Then Admin should see the Confirm deletion dialog box
+
+    @DeleteProgramChaining
+    Scenario: Verify Program deletion and deleted Program visibility
+      When Admin creates and searches for a new Program
+      Then Admin should see the Records of the newly created Program details
+      When Admin clicks on delete icon for the newly created Program
+      Then Admin should see the Confirm deletion dialog box
+      When Admin clicks on "Yes" button
+      Then Admin should see "SuccessfulProgram Deleted" message
+      When Admin searches for the deleted Program name
+      Then Admin should see zero results
+
+    @CancelProgramDeletion
+    Scenario: Cancel Program Deletion
+      Given Admin creates and opens the delete confirmation dialog for a Program
+      When Admin clicks on "No" button
+      Then Admin should see the Confirmation form disappear
+
+    @CloseDeleteConfirmation
+    Scenario: Close Delete Confirmation
+      Given Admin creates and opens the delete confirmation dialog for a Program
+      When Admin clicks on "X" button
+      Then Admin should see the Confirm Deletion form disappear
+
+    @SelectMultiplePrograms
+    Scenario: Verify Multiple Delete button is enabled after selecting multiple programs
+      When Admin selects more than one program using the checkboxes
+      Then Admin should see the Multiple Delete button enabled
