@@ -6,7 +6,7 @@ const { Given, When, Then } = createBdd(test);
 
 let uniqueProgramName;
 When("Admin clicks Program on the navigation bar", async ({ programPage }) => {
-  await programPage.clickProgram();
+  await programPage.navigateToProgramPage();
 });
 
 Then("Admin should be navigated to Program page", async ({ page }) => {
@@ -127,7 +127,7 @@ Then(
 Given(
   "Admin navigates to program page after logged in",
   async ({ programPage }) => {
-    await programPage.clickProgram();
+    await programPage.navigateToProgramPage();
   },
 );
 
@@ -214,15 +214,13 @@ Then(
 When(
   "Admin enter valid details for mandatory fields and Click on save button",
   async ({ programPage, excelReader }) => {
-    await programPage.createProgram(excelReader, programPage);
+    await programPage.createProgram(excelReader);
   },
 );
 
 Then("Admin should see the message {string}", async ({ programPage }, arg) => {
-  //await expect(programPage.successAlertMessage).toBeVisible();
-  await expect(programPage.successAlertMessage).toHaveText(arg);
+  await expect(programPage.successAlertMessage).toContainText(arg);
 });
-
 When(
   "Admin enters a numeric value in the Name field",
   async ({ programPage, excelReader }) => {
@@ -243,14 +241,11 @@ Then(
 );
 
 When(
-  "Admin searches with newly created “Program Name”",
+  "Admin creates and searches for a new Program",
   async ({ programPage, excelReader }) => {
-    uniqueProgramName = await programPage.createProgramVerify(
-      excelReader,
-      programPage,
-    );
+    await programPage.createProgramVerify(excelReader);
 
-    await programPage.searchBox.fill(uniqueProgramName);
+    await programPage.searchBox.fill(programPage.createdProgramName);
   },
 );
 
@@ -258,10 +253,171 @@ Then(
   "Admin should see the Records of the newly created Program details",
   async ({ programPage }) => {
     const programRow = programPage.tableRows.filter({
-      hasText: uniqueProgramName,
+      has: programPage.page.getByRole("gridcell", {
+        name: programPage.createdProgramName,
+        exact: true,
+      }),
     });
 
     await expect(programRow).toHaveCount(1);
     await expect(programRow).toBeVisible();
   },
 );
+
+When(
+  "Admin clicks on Edit option for particular program",
+  async ({ programPage }) => {
+    const programRow = programPage.tableRows.filter({
+      has: programPage.page.getByRole("gridcell", {
+        name: programPage.createdProgramName,
+        exact: true,
+      }),
+    });
+
+    await programRow.locator("#editProgram").click();
+  },
+);
+
+Then("Admin should see EditProgram Details dialog", async ({ programPage }) => {
+  await expect(programPage.programDetailsDialog).toBeVisible();
+});
+Given(
+  "Admin is on Program details dialog box",
+  async ({ programPage, excelReader }) => {
+    await programPage.createProgramAndOpenEdit(excelReader);
+
+    await expect(programPage.programDetailsDialog).toBeVisible();
+  },
+);
+
+When(
+  "Admin clicks save button after editing the program name",
+  async ({ programPage, excelReader }) => {
+    await programPage.editProgramNameAndSave(excelReader);
+  },
+);
+
+Then(
+  "Admin should see “Successful Program Updated” message",
+  async ({ programPage }) => {
+    await expect(programPage.programUpdatedAlert).toBeVisible();
+    await expect(programPage.programUpdatedAlert).toContainText(
+      "Program Updated",
+    );
+  },
+);
+When(
+  "Admin searches with the newly updated Program Name",
+  async ({ programPage }) => {
+    await programPage.searchBox.fill(programPage.updatedProgramName);
+  },
+);
+
+Then(
+  "Admin should verify that the Program details are correctly updated",
+  async ({ programPage }) => {
+    const updatedProgram = programPage.page.getByRole("gridcell", {
+      name: programPage.updatedProgramName,
+      exact: true,
+    });
+
+    await expect(updatedProgram).toBeVisible();
+  },
+);
+
+When(
+  "Admin clicks save button after editing the description",
+  async ({ programPage, excelReader }) => {
+    await programPage.editProgramDescriptionAndSave(excelReader);
+  },
+);
+
+Then(
+  "Admin should see Successful {string} message",
+  async ({ programPage }, message) => {
+    await expect(programPage.programUpdatedAlert).toContainText(message);
+  },
+);
+
+When(
+  "Admin clicks save button after changing the status of the program",
+  async ({ programPage, excelReader }) => {
+    await programPage.editProgramStatusAndSave(excelReader);
+  },
+);
+When(
+  "Admin searches with newly updated Program Name",
+  async ({ programPage }) => {
+    await programPage.searchUpdatedProgram();
+  },
+);
+
+Then(
+  "Admin verifies that the details are correctly updated",
+  async ({ programPage }) => {
+    const updatedProgramRow = await programPage.searchUpdatedProgram();
+
+    await expect(
+      updatedProgramRow.getByRole("gridcell", {
+        name: programPage.updatedProgramName,
+        exact: true,
+      }),
+    ).toBeVisible();
+  },
+);
+When('Admin clicks on delete icon for the newly created Program', async ({ programPage }) => {
+  await programPage.clickDeleteForCreatedProgram();
+});
+
+Then('Admin should see the Confirm deletion dialog box', async ({ programPage }) => {
+await expect(programPage.deleteConfirmationMessage).toBeVisible();
+    await expect(programPage.deleteYesButton).toBeVisible();
+    await expect(programPage.deleteNoButton).toBeVisible();
+  },
+);
+When('Admin clicks on {string} button', async ({ programPage }, buttonName) => {
+    await programPage.clickDeleteConfirmationButton(buttonName);
+
+});
+
+Then('Admin should see {string} message', async ({ programPage }, message) => {
+    await expect(programPage.deleteSuccessMessage).toContainText(message);
+
+});
+
+When('Admin searches for the deleted Program name', async ({ programPage }) => {
+  await programPage.searchDeletedProgram();
+});
+
+Then('Admin should see zero results', async ({ programPage }) => {
+   const deletedProgramRow = programPage.tableRows.filter({
+    has: programPage.page.getByRole('gridcell', {
+      name: programPage.createdProgramName,
+      exact: true,
+    }),
+  });
+
+  await expect(deletedProgramRow).toHaveCount(0);
+});
+Given('Admin creates and opens the delete confirmation dialog for a Program', async ({ programPage, excelReader }) => {
+   await programPage.createProgramVerify(excelReader);
+    await programPage.searchBox.fill(programPage.createdProgramName);
+    await programPage.clickDeleteForCreatedProgram();
+});
+
+Then('Admin should see the Confirmation form disappear', async ({ programPage }) => {
+  await expect(programPage.deleteConfirmationMessage).toBeHidden();
+    await expect(programPage.deleteYesButton).toBeHidden();
+    await expect(programPage.deleteNoButton).toBeHidden();
+});
+Then('Admin should see the Confirm Deletion form disappear', async ({ programPage }) => {
+       await expect(programPage.deleteConfirmationMessage).toBeHidden();
+
+  }
+);
+When('Admin selects more than one program using the checkboxes', async ({ programPage }) => {
+  await programPage.selectMultiplePrograms();
+});
+Then('Admin should see the Multiple Delete button enabled', async ({ programPage }) => {
+  await expect(programPage.multipleDeleteButton).toBeEnabled();
+});

@@ -5,6 +5,7 @@ Feature: Program Module
     Given Admin is on login Page
     When Admin clicks login button after entering  a valid credential
     Then Admin should land on home page
+  # NAVIGATION
 
   @NavigationProgram
   Scenario: Program page navigation
@@ -15,6 +16,7 @@ Feature: Program Module
   Scenario: Admin verifies Program submenu is displayed
     When Admin clicks Program on the navigation bar
     Then Admin should see Add New Program submenu in the menu bar
+  # MANAGE PROGRAM - UI VALIDATION
 
   @ManageProgramHeading
   Scenario: Admin verifies Manage Program heading
@@ -56,7 +58,7 @@ Feature: Program Module
     Then Admin should see the checkbox beside Program Name column header in an unchecked state
 
   @CheckboxDefaultStateAllRows
-  Scenario: VVerify all row checkboxes are unchecked by default
+  Scenario: Verify all row checkboxes are unchecked by default
     When Admin clicks Program on the navigation bar
     Then Admin should see check box default state as unchecked on the left side in all rows against program name
 
@@ -79,6 +81,7 @@ Feature: Program Module
   Scenario: Verify footer message is displayed
     When Admin clicks Program on the navigation bar
     Then Admin should see the footer message showing the total number of programs
+  # ADD NEW PROGRAM - UI VALIDATION
 
   Rule: Add New Program validations
 
@@ -113,6 +116,7 @@ Feature: Program Module
     @SaveCancelButtons
     Scenario: Verify Save and Cancel buttons are displayed
       Then Admin should see Save and Cancel buttons
+  # ADD NEW PROGRAM - FUNCTIONAL VALIDATION
 
     @EmptyFormSubmission
     Scenario: Verify validation messages when submitting an empty form
@@ -132,39 +136,78 @@ Feature: Program Module
     @ValidProgramCreation
     Scenario: Verify creation of a program with valid details
       When Admin enter valid details for mandatory fields and Click on save button
-      Then Admin should see the message "SuccessfulProgram Created Successfully"
+      Then Admin should see the message "Program Created Successfully"
 
     @NumericProgramName
     Scenario: Verify validation for a numeric Program Name
       When Admin enters a numeric value in the Name field
       Then Admin should see the validation message "Enter 4–25 characters, starting with a letter. Only letters and hyphens are allowed."
+  # EDIT PROGRAM - FUNCTIONAL VALIDATION
 
-    @VerifyAddedProgram
-    Scenario: Verify added Program is created
-      When Admin searches with newly created “Program Name”
+  Rule: Edit Program Functional validation
+
+    Background:
+      Given Admin navigates to program page after logged in
+
+    @ProgramChaining
+    Scenario: Verify Program creation, search and edit functionality
+      When Admin creates and searches for a new Program
       Then Admin should see the Records of the newly created Program details
-# @EditIcon
-#   Scenario: Edit icon functionality
-#     Given Admin is on Program page
-#     When Admin clicks on Edit option for particular program
-#     Then Admin should see Program Details dialog
-# @EditProgram
-#   Scenario: Admin is on Program details dialog box
-#     Given Admin is on Program details dialog box
-#     When Admin clicks save button after editing the program name
-#     Then Admin should see “Successful Program Updated” message
-# @EditDescription
-#   Scenario: Admin is on Program details dialog box
-#     Given Admin is on Program details dialog box
-#     When Admin clicks save button after editing the description
-#     Then Admin should see “Successful Program Updated” message
-# @EditStatus
-#   Scenario: Admin is on Program details dialog box
-#     Given Admin is on Program details dialog box
-#     When Admin clicks save button after changing the status of the program
-#     Then Admin should see “Successful Program Updated” message
-# @VerifyEdit
-#   Scenario: Admin is on Program details dialog box
-#     Given Admin is on Program page
-#     When Admin searches with newly updated “Program Name”
-#     Then Admin verifies that the details are correctly updated
+      When Admin clicks on Edit option for particular program
+      Then Admin should see EditProgram Details dialog
+      When Admin clicks save button after editing the program name
+      Then Admin should see Successful "Program Updated" message
+      When Admin searches with newly updated Program Name
+      Then Admin should verify that the Program details are correctly updated
+
+    @EditDescription
+    Scenario: Edit Program Description
+      Given Admin is on Program details dialog box
+      When Admin clicks save button after editing the description
+      Then Admin should see Successful "Program Updated" message
+
+    @EditStatus
+    Scenario: Edit Program Status
+      Given Admin is on Program details dialog box
+      When Admin clicks save button after changing the status of the program
+      Then Admin should see Successful "Program Updated" message
+  # DELETE PROGRAM - FUNCTIONAL VALIDATION
+  Rule: Delete Program Functional validation
+
+    Background:
+      Given Admin navigates to program page after logged in
+
+    @DisplayDeleteConfirmation
+    Scenario: Display Delete Confirmation
+      When Admin creates and searches for a new Program
+      Then Admin should see the Records of the newly created Program details
+      When Admin clicks on delete icon for the newly created Program
+      Then Admin should see the Confirm deletion dialog box
+
+    @DeleteProgramChaining
+    Scenario: Verify Program deletion and deleted Program visibility
+      When Admin creates and searches for a new Program
+      Then Admin should see the Records of the newly created Program details
+      When Admin clicks on delete icon for the newly created Program
+      Then Admin should see the Confirm deletion dialog box
+      When Admin clicks on "Yes" button
+      Then Admin should see "SuccessfulProgram Deleted" message
+      When Admin searches for the deleted Program name
+      Then Admin should see zero results
+
+    @CancelProgramDeletion
+    Scenario: Cancel Program Deletion
+      Given Admin creates and opens the delete confirmation dialog for a Program
+      When Admin clicks on "No" button
+      Then Admin should see the Confirmation form disappear
+
+    @CloseDeleteConfirmation
+    Scenario: Close Delete Confirmation
+      Given Admin creates and opens the delete confirmation dialog for a Program
+      When Admin clicks on "X" button
+      Then Admin should see the Confirm Deletion form disappear
+
+    @SelectMultiplePrograms
+    Scenario: Verify Multiple Delete button is enabled after selecting multiple programs
+      When Admin selects more than one program using the checkboxes
+      Then Admin should see the Multiple Delete button enabled

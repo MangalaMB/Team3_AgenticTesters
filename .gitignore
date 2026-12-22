@@ -9,10 +9,4 @@ node_modules/
 .features-gen/
 allure-results/
 logs/
-
-.features-gen/
-allure-results/
-logs/
-node_modules/
-test-results/
-playwright-report/
+storageState/
