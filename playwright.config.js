@@ -31,6 +31,7 @@ export default defineConfig({
 
   globalTeardown: "./utils/global-teardown.js",
 
+  globalSetup: "./utils/cleanAllure.js",
   // Run tests in parallel
   fullyParallel: true,
 
