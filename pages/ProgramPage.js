@@ -268,7 +268,6 @@ export class ProgramPage {
       throw new Error(`Invalid confirmation button:`);
     }
   }
-
   async selectMultiplePrograms() {
     await this.page.keyboard.press("Escape");
 

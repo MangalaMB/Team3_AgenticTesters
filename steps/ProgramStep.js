@@ -418,7 +418,6 @@ Then('Admin should see the Confirm Deletion form disappear', async ({ programPag
 When('Admin selects more than one program using the checkboxes', async ({ programPage }) => {
   await programPage.selectMultiplePrograms();
 });
-
 Then('Admin should see the Multiple Delete button enabled', async ({ programPage }) => {
   await expect(programPage.multipleDeleteButton).toBeEnabled();
 });

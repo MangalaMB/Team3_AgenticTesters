@@ -172,7 +172,6 @@ Feature: Program Module
       When Admin clicks save button after changing the status of the program
       Then Admin should see Successful "Program Updated" message
   # DELETE PROGRAM - FUNCTIONAL VALIDATION
-
   Rule: Delete Program Functional validation
 
     Background:
