@@ -365,3 +365,60 @@ Then(
     ).toBeVisible();
   },
 );
+When('Admin clicks on delete icon for the newly created Program', async ({ programPage }) => {
+  await programPage.clickDeleteForCreatedProgram();
+});
+
+Then('Admin should see the Confirm deletion dialog box', async ({ programPage }) => {
+await expect(programPage.deleteConfirmationMessage).toBeVisible();
+    await expect(programPage.deleteYesButton).toBeVisible();
+    await expect(programPage.deleteNoButton).toBeVisible();
+  },
+);
+When('Admin clicks on {string} button', async ({ programPage }, buttonName) => {
+    await programPage.clickDeleteConfirmationButton(buttonName);
+
+});
+
+Then('Admin should see {string} message', async ({ programPage }, message) => {
+    await expect(programPage.deleteSuccessMessage).toContainText(message);
+
+});
+
+When('Admin searches for the deleted Program name', async ({ programPage }) => {
+  await programPage.searchDeletedProgram();
+});
+
+Then('Admin should see zero results', async ({ programPage }) => {
+   const deletedProgramRow = programPage.tableRows.filter({
+    has: programPage.page.getByRole('gridcell', {
+      name: programPage.createdProgramName,
+      exact: true,
+    }),
+  });
+
+  await expect(deletedProgramRow).toHaveCount(0);
+});
+Given('Admin creates and opens the delete confirmation dialog for a Program', async ({ programPage, excelReader }) => {
+   await programPage.createProgramVerify(excelReader);
+    await programPage.searchBox.fill(programPage.createdProgramName);
+    await programPage.clickDeleteForCreatedProgram();
+});
+
+Then('Admin should see the Confirmation form disappear', async ({ programPage }) => {
+  await expect(programPage.deleteConfirmationMessage).toBeHidden();
+    await expect(programPage.deleteYesButton).toBeHidden();
+    await expect(programPage.deleteNoButton).toBeHidden();
+});
+Then('Admin should see the Confirm Deletion form disappear', async ({ programPage }) => {
+       await expect(programPage.deleteConfirmationMessage).toBeHidden();
+
+  }
+);
+When('Admin selects more than one program using the checkboxes', async ({ programPage }) => {
+  await programPage.selectMultiplePrograms();
+});
+
+Then('Admin should see the Multiple Delete button enabled', async ({ programPage }) => {
+  await expect(programPage.multipleDeleteButton).toBeEnabled();
+});

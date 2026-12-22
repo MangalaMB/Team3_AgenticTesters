@@ -73,6 +73,32 @@ export class ProgramPage {
     this.programUpdatedAlert = page
       .getByRole("alert")
       .filter({ hasText: "Program Updated" });
+    this.deleteConfirmationMessage = page.getByText(
+      "Are you sure you want to delete",
+      { exact: false },
+    );
+
+    this.deleteYesButton = page.getByRole("button", { name: "Yes" });
+    this.deleteNoButton = page.getByRole("button", { name: "No" });
+
+    this.deleteSuccessMessage = page
+      .getByRole("alert")
+      .filter({ hasText: "Program Deleted" });
+    this.deleteConfirmationCloseButton = page
+      .locator("div")
+      .filter({
+        has: page.getByText("Are you sure you want to delete", {
+          exact: false,
+        }),
+      })
+      .getByRole("button")
+      .first();
+    this.multipleDeleteButton = this.page
+      .locator("mat-card-title")
+      .getByRole("button");
+    this.rowCheckboxes = this.page.locator(
+      'tbody p-tablecheckbox div[role="checkbox"]',
+    );
   }
 
   async navigateToProgramPage() {
@@ -218,5 +244,35 @@ export class ProgramPage {
     });
 
     return updatedProgramRow;
+  }
+
+  async clickDeleteForCreatedProgram() {
+    const programRow = this.tableRows.filter({
+      has: this.page.getByRole("gridcell", {
+        name: this.createdProgramName,
+        exact: true,
+      }),
+    });
+
+    await programRow.locator("#deleteProgram").click();
+  }
+
+  async clickDeleteConfirmationButton(buttonName) {
+    if (buttonName === "Yes") {
+      await this.deleteYesButton.click();
+    } else if (buttonName === "No") {
+      await this.deleteNoButton.click();
+    } else if (buttonName === "X") {
+      await this.deleteConfirmationCloseButton.click();
+    } else {
+      throw new Error(`Invalid confirmation button:`);
+    }
+  }
+
+  async selectMultiplePrograms() {
+    await this.page.keyboard.press("Escape");
+
+    await this.rowCheckboxes.nth(0).click();
+    await this.rowCheckboxes.nth(1).click();
   }
 }
