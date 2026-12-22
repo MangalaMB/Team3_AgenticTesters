@@ -43,18 +43,8 @@ this.programCountNoteText = page.locator('div').filter({ hasText: /^\s*\d+\s*Pro
 
     // this.staffTableHeader = page.getByText('Staff Data#First NameLast');
 
- 
-    // Matches the Logout button in the top-right navigation bar
-    this.logoutBtn = page.getByRole('button', { name: 'Logout' });
-    
+     
   }
-
-  async logout() {
-    if (await this.logoutBtn.isVisible()) {
-      await this.logoutBtn.click();
-    }
-  }
-
   // --- Title Methods ---
 
   async getRawTitleText() {
